@@ -116,23 +116,23 @@ class DatabaseSeeder extends Seeder
             'role' => 'direktur',
         ]);
 
-        $userRuangId = User::create([
-            'name' => 'Kepala Ruang Anggrek',
-            'email' => 'anggrek@sidawangi.go.id',
-            'password' => Hash::make('password123'),
-            'role' => 'staf_ruangan',
-            'ruangan_id' => $anggrekId,
-        ])->id;
+        $userRuangId = User::where(
+            'email',
+            'anggrek@sidawangi.go.id'
+        )->value('id');
 
-        // 5. Seed Contoh Laporan Kerusakan
-        DB::table('laporan_kerusakans')->insert([
-            'aset_id' => $aset2Id,
-            'ruangan_id' => $anggrekId,
-            'pelapor_id' => $userRuangId,
-            'keluhan' => 'Hasil cetak bergaris dan kertas sering macet saat menarik.',
-            'status' => 'Menunggu',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        // 5. Laporan Kerusakan
+        DB::table('laporan_kerusakans')->updateOrInsert(
+            [
+                'aset_id' => $aset2Id,
+                'pelapor_id' => $userRuangId,
+                'keluhan' => 'Hasil cetak bergaris dan kertas sering macet saat menarik.',
+            ],
+            [
+                'ruangan_id' => $anggrekId,
+                'status' => 'Menunggu',
+                'updated_at' => now(),
+            ]
+        );
     }
 }
