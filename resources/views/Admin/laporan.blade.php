@@ -122,7 +122,7 @@
 <div class="screen-only space-y-6">
 
     <!-- BANNER HEADER BIRU -->
-    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-6 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-5 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5">
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
                 Laporan Inventaris Perangkat IT per Ruangan
@@ -229,7 +229,7 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <h2 class="text-base font-extrabold text-slate-800">
                             Daftar Inventaris Perangkat IT (BMD KIB B)
                         </h2>
@@ -244,9 +244,9 @@
             </div>
 
             <!-- FILTER & SEARCH -->
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full xl:w-auto">
                 <select id="filterRuangan" onchange="filterLaporan()"
-                        class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
+                        class="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
                     <option value="">Semua Ruangan</option>
                     @foreach ($ruangans as $rg)
                         <option value="{{ $rg->id }}">{{ $rg->kode_ruang }} • {{ $rg->nama_ruang }}</option>
@@ -254,36 +254,41 @@
                 </select>
 
                 <select id="filterKondisi" onchange="filterLaporan()"
-                        class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
+                        class="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
                     <option value="">Semua Kondisi</option>
                     <option value="B">Baik (B)</option>
                     <option value="KB">Kurang Baik (KB)</option>
                     <option value="RB">Rusak Berat (RB)</option>
                 </select>
 
-                <div class="relative">
+                <div class="relative w-full sm:w-auto">
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
                     </svg>
                     <input type="text" id="filterSearch" onkeyup="filterLaporan()"
                            placeholder="Cari kode, perangkat, merk..."
-                           class="pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
+                           class="w-full sm:w-56 pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
                 </div>
             </div>
         </div>
 
+        <!-- PETUNJUK GESER KHUSUS MOBILE -->
+        <div class="px-5 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 sm:hidden">
+            ← Geser tabel ke samping untuk melihat detail lengkap →
+        </div>
+
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full min-w-[920px] text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                        <th class="px-5 py-3.5 text-center w-14">NO</th>
-                        <th class="px-4 py-3.5 w-36">KODE & REGISTER</th>
-                        <th class="px-4 py-3.5">NAMA PERANGKAT IT</th>
-                        <th class="px-4 py-3.5">KATEGORI & MERK</th>
-                        <th class="px-4 py-3.5">LOKASI RUANGAN</th>
-                        <th class="px-4 py-3.5 text-center w-20">TAHUN</th>
-                        <th class="px-4 py-3.5 text-right w-36">HARGA (RP)</th>
-                        <th class="px-5 py-3.5 text-center w-36">KONDISI (KIB B)</th>
+                        <th class="px-5 py-3.5 text-center whitespace-nowrap">NO</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">KODE & REGISTER</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">NAMA PERANGKAT IT</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">KATEGORI & MERK</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">LOKASI RUANGAN</th>
+                        <th class="px-4 py-3.5 text-center whitespace-nowrap">TAHUN</th>
+                        <th class="px-4 py-3.5 text-right whitespace-nowrap">HARGA (RP)</th>
+                        <th class="px-5 py-3.5 text-center whitespace-nowrap">KONDISI (KIB B)</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -328,10 +333,10 @@
                             data-kondisi="{{ $kodeKondisi }}"
                             data-harga="{{ $hargaAngka }}"
                             data-search="{{ $searchBlob }}">
-                            <td class="screen-row-num px-5 py-4 text-center font-semibold text-slate-400">
+                            <td class="screen-row-num px-5 py-4 text-center font-semibold text-slate-400 whitespace-nowrap">
                                 {{ $index + 1 }}
                             </td>
-                            <td class="px-4 py-4">
+                            <td class="px-4 py-4 whitespace-nowrap">
                                 <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-[#15578a] font-extrabold text-xs font-mono">
                                     {{ $kodeBarang }}
                                 </span>
@@ -339,10 +344,10 @@
                                     Reg: <span class="font-bold text-slate-600">{{ $noReg }}</span>
                                 </div>
                             </td>
-                            <td class="px-4 py-4 font-bold text-slate-800">
+                            <td class="px-4 py-4 font-bold text-slate-800 whitespace-nowrap">
                                 {{ $namaAset }}
                             </td>
-                            <td class="px-4 py-4">
+                            <td class="px-4 py-4 whitespace-nowrap">
                                 <div class="text-slate-600 font-medium">{{ $kategori }}</div>
                                 @if ($merkTipe !== '' && $merkTipe !== '-')
                                     <div class="text-xs text-slate-400 mt-0.5">
@@ -350,19 +355,19 @@
                                     </div>
                                 @endif
                             </td>
-                            <td class="px-4 py-4 text-slate-700 font-medium">
+                            <td class="px-4 py-4 text-slate-700 font-medium whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-[#15578a]"></span>
                                     {{ $kodeRuang ? ($kodeRuang . ' • ' . $namaRuang) : $namaRuang }}
                                 </span>
                             </td>
-                            <td class="px-4 py-4 text-center font-semibold text-slate-600">
+                            <td class="px-4 py-4 text-center font-semibold text-slate-600 whitespace-nowrap">
                                 {{ $tahun }}
                             </td>
                             <td class="px-4 py-4 text-right font-bold text-slate-800 whitespace-nowrap">
                                 Rp {{ number_format($hargaAngka, 0, ',', '.') }}
                             </td>
-                            <td class="px-5 py-4 text-center">
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-extrabold whitespace-nowrap {{ $badgeClass }}">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $dotClass }}"></span>
                                     {{ $labelKondisi }}
@@ -384,7 +389,7 @@
                 </tbody>
                 <tfoot>
                     <tr class="bg-slate-50 border-t-2 border-slate-200 text-xs font-extrabold text-slate-800">
-                        <td colspan="6" class="px-5 py-3.5 text-right uppercase tracking-wide">
+                        <td colspan="6" class="px-5 py-3.5 text-right uppercase tracking-wide whitespace-nowrap">
                             TOTAL PERANGKAT (<span id="screenFooterUnit">{{ $totalUnit }}</span> UNIT) — JUMLAH NILAI PEROLEHAN BMD KIB B :
                         </td>
                         <td id="screenFooterHarga" class="px-4 py-3.5 text-right text-[#15578a] whitespace-nowrap">
