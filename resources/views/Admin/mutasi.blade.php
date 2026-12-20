@@ -26,7 +26,7 @@
 <div class="space-y-6">
 
     <!-- BANNER HEADER HALAMAN (Selaras dengan Dashboard Admin) -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c3557] via-[#124b78] to-[#15578a] p-6 sm:p-7 text-white shadow-md border-b-4 border-[#8BC53F]">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c3557] via-[#124b78] to-[#15578a] p-5 sm:p-7 text-white shadow-md border-b-4 border-[#8BC53F]">
         <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/5"></div>
         <div class="pointer-events-none absolute right-24 -bottom-16 h-40 w-40 rounded-full bg-[#8BC53F]/10"></div>
 
@@ -100,7 +100,7 @@
 
         <!-- KOLOM KIRI (4 KOLOM): FORM CATAT PEMINDAHAN PERANGKAT -->
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center gap-3">
+            <div class="px-5 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-[#1B6B50]/10 text-[#1B6B50] flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
@@ -112,7 +112,7 @@
                 </div>
             </div>
 
-            <form action="{{ $formAction }}" method="POST" class="p-6 space-y-4">
+            <form action="{{ $formAction }}" method="POST" class="p-5 sm:p-6 space-y-4">
                 @csrf
 
                 <!-- Pilih Perangkat -->
@@ -143,9 +143,9 @@
                     </select>
 
                     <!-- Info Otomatis Lokasi Asal Perangkat -->
-                    <div id="infoLokasiAsal" class="mt-2 px-3.5 py-2.5 rounded-xl bg-[#0f3d62]/5 border border-[#0f3d62]/15 flex items-center justify-between text-xs">
-                        <span class="text-slate-500 font-medium">Lokasi Saat Ini:</span>
-                        <span id="teksLokasiAsal" class="font-bold text-[#0f3d62]">Pilih perangkat dahulu</span>
+                    <div id="infoLokasiAsal" class="mt-2 px-3.5 py-2.5 rounded-xl bg-[#0f3d62]/5 border border-[#0f3d62]/15 flex items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500 font-medium shrink-0">Lokasi Saat Ini:</span>
+                        <span id="teksLokasiAsal" class="font-bold text-[#0f3d62] text-right">Pilih perangkat dahulu</span>
                     </div>
                 </div>
 
@@ -211,7 +211,7 @@
         <!-- KOLOM KANAN (8 KOLOM): RIWAYAT MUTASI PERANGKAT -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <!-- Header Tabel & Pencarian -->
-            <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#15578a]/10 text-[#15578a] flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -240,16 +240,21 @@
                 </div>
             </div>
 
+            <!-- PETUNJUK GESER KHUSUS MOBILE -->
+            <div class="px-5 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 sm:hidden">
+                ← Geser tabel ke samping untuk melihat detail lengkap →
+            </div>
+
             <!-- Tabel Riwayat Mutasi -->
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse" id="tabelMutasi">
+                <table class="w-full min-w-[700px] text-left border-collapse" id="tabelMutasi">
                     <thead>
                         <tr class="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-5">Tanggal</th>
-                            <th class="py-3.5 px-4">Perangkat</th>
-                            <th class="py-3.5 px-4">Dari Ruangan</th>
-                            <th class="py-3.5 px-4">Ke Ruangan</th>
-                            <th class="py-3.5 px-5">Keterangan</th>
+                            <th class="py-3.5 px-5 whitespace-nowrap">Tanggal</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Perangkat</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Dari Ruangan</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Ke Ruangan</th>
+                            <th class="py-3.5 px-5 whitespace-nowrap">Keterangan</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-sm">
@@ -295,7 +300,7 @@
                                 </td>
 
                                 <!-- Perangkat -->
-                                <td class="py-3.5 px-4">
+                                <td class="py-3.5 px-4 whitespace-nowrap">
                                     <p class="font-bold text-slate-800 leading-snug">{{ $namaPerangkat }}</p>
                                     @if($kodePerangkat)
                                         <span class="text-[11px] font-mono font-semibold text-[#15578a]">{{ $kodePerangkat }}</span>
