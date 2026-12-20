@@ -40,7 +40,7 @@
 <div class="space-y-6">
 
     <!-- BANNER HEADER BIRU -->
-    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-6 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-5 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-2">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-wider uppercase text-sky-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#8BC53F]"></span>
@@ -54,7 +54,7 @@
             </p>
         </div>
 
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
             <div class="px-4 py-2 rounded-2xl bg-white/10 border border-white/15 text-right">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">TOTAL TIKET</div>
                 <div class="text-sm font-extrabold text-white">{{ $totalTiket }} Laporan</div>
@@ -182,36 +182,41 @@
             </div>
 
             <!-- FILTER STATUS & PENCARIAN -->
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
                 <select id="filterStatusMaint" onchange="filterMaintenance()"
-                        class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
+                        class="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
                     <option value="">Semua Status</option>
                     <option value="menunggu">Menunggu</option>
                     <option value="diproses">Sedang Diproses</option>
                     <option value="selesai">Selesai</option>
                 </select>
 
-                <div class="relative">
+                <div class="relative w-full sm:w-auto">
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
                     </svg>
                     <input type="text" id="searchInputMaint" onkeyup="filterMaintenance()"
                            placeholder="Cari ruangan, perangkat, keluhan..."
-                           class="pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
+                           class="w-full sm:w-60 pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
                 </div>
             </div>
         </div>
 
+        <!-- PETUNJUK GESER KHUSUS MOBILE -->
+        <div class="px-5 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 sm:hidden">
+            ← Geser tabel ke samping untuk melihat detail lengkap →
+        </div>
+
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full min-w-[820px] text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                        <th class="px-5 py-3.5 w-44">TANGGAL</th>
-                        <th class="px-4 py-3.5 w-48">RUANGAN</th>
-                        <th class="px-4 py-3.5 w-52">PERANGKAT IT</th>
-                        <th class="px-4 py-3.5">KELUHAN & TINDAKAN</th>
-                        <th class="px-4 py-3.5 text-center w-36">STATUS</th>
-                        <th class="px-5 py-3.5 text-center w-40">AKSI</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap">TANGGAL</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">RUANGAN</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">PERANGKAT IT</th>
+                        <th class="px-4 py-3.5 whitespace-nowrap">KELUHAN & TINDAKAN</th>
+                        <th class="px-4 py-3.5 text-center whitespace-nowrap">STATUS</th>
+                        <th class="px-5 py-3.5 text-center whitespace-nowrap">AKSI</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -260,12 +265,12 @@
                         <tr class="maint-row hover:bg-slate-50/70 transition-colors"
                             data-status="{{ $statusKey }}"
                             data-search="{{ $searchBlob }}">
-                            <td class="px-5 py-4 align-top">
+                            <td class="px-5 py-4 align-top whitespace-nowrap">
                                 <div class="font-bold text-slate-800">{{ $tglFormat }}</div>
                                 <div class="text-xs text-slate-400 mt-0.5">Oleh {{ $pelapor }}</div>
                             </td>
 
-                            <td class="px-4 py-4 align-top">
+                            <td class="px-4 py-4 align-top whitespace-nowrap">
                                 <div class="flex items-start gap-2">
                                     <span class="w-2 h-2 rounded-full bg-[#15578a] mt-1.5 shrink-0"></span>
                                     <div>
@@ -277,12 +282,12 @@
                                 </div>
                             </td>
 
-                            <td class="px-4 py-4 align-top">
+                            <td class="px-4 py-4 align-top whitespace-nowrap">
                                 <div class="font-bold text-slate-800">{{ $namaAset }}</div>
                                 <div class="text-xs font-mono font-bold text-[#15578a] mt-0.5">{{ $kodeAset }}</div>
                             </td>
 
-                            <td class="px-4 py-4 align-top">
+                            <td class="px-4 py-4 align-top min-w-[220px]">
                                 <div class="text-slate-700 leading-relaxed">{{ $keluhan }}</div>
                                 @if ($tindakan !== '' && $tindakan !== '-')
                                     <div class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50/70 border border-emerald-100 text-xs text-[#1B6B50]">
@@ -291,16 +296,16 @@
                                 @endif
                             </td>
 
-                            <td class="px-4 py-4 align-top text-center">
+                            <td class="px-4 py-4 align-top text-center whitespace-nowrap">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-extrabold whitespace-nowrap {{ $badgeClass }}">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $dotClass }}"></span>
                                     {{ $statusLabel }}
                                 </span>
                             </td>
 
-                            <td class="px-5 py-4 align-top text-center">
+                            <td class="px-5 py-4 align-top text-center whitespace-nowrap">
                                 @if ($isSelesai)
-                                    <!-- OPSI A: Tombol sekunder Read-Only saat tiket sudah Selesai -->
+                                    <!-- Tombol sekunder Read-Only saat tiket sudah Selesai -->
                                     <button type="button"
                                             onclick="bukaModalDetail(this)"
                                             data-tanggal="{{ $tglFormat }}"
@@ -363,9 +368,9 @@
 <!-- ===================================================================== -->
 <!-- MODAL 1: TINDAK LANJUTI TIKET (UNTUK STATUS MENUNGGU / DIPROSES)      -->
 <!-- ===================================================================== -->
-<div id="modalTindakLanjut" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden">
-        <div class="px-6 py-4 bg-gradient-to-r from-[#092944] to-[#15578a] text-white flex items-center justify-between">
+<div id="modalTindakLanjut" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) tutupModalTindakLanjut()">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90dvh] overflow-y-auto">
+        <div class="px-6 py-4 bg-gradient-to-r from-[#092944] to-[#15578a] text-white flex items-center justify-between sticky top-0 z-10">
             <div>
                 <h3 class="text-base font-extrabold">Tindak Lanjuti Tiket Perbaikan</h3>
                 <p class="text-xs text-sky-200 mt-0.5">Perbarui progres penanganan dan kelayakan perangkat</p>
@@ -373,7 +378,7 @@
             <button type="button" onclick="tutupModalTindakLanjut()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold cursor-pointer">✕</button>
         </div>
 
-        <form id="formTindakLanjut" method="POST" action="" class="p-6 space-y-4">
+        <form id="formTindakLanjut" method="POST" action="" class="p-5 sm:p-6 space-y-4">
             @csrf
             @if ($formSpoofMethod !== 'POST')
                 @method($formSpoofMethod)
@@ -381,17 +386,17 @@
 
             <!-- Ringkasan Info Tiket -->
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Perangkat IT:</span>
-                    <span id="tlAset" class="font-extrabold text-slate-800">-</span>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Perangkat IT:</span>
+                    <span id="tlAset" class="font-extrabold text-slate-800 text-right">-</span>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Lokasi Ruangan:</span>
-                    <span id="tlRuangan" class="font-bold text-[#15578a]">-</span>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Lokasi Ruangan:</span>
+                    <span id="tlRuangan" class="font-bold text-[#15578a] text-right">-</span>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Pelapor & Tanggal:</span>
-                    <span id="tlPelapor" class="font-semibold text-slate-700">-</span>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Pelapor & Tanggal:</span>
+                    <span id="tlPelapor" class="font-semibold text-slate-700 text-right">-</span>
                 </div>
                 <div class="pt-1.5 border-t border-slate-200">
                     <span class="text-slate-500 block mb-0.5">Keluhan Dilaporkan:</span>
@@ -452,9 +457,9 @@
 <!-- ===================================================================== -->
 <!-- MODAL 2: DETAIL RIWAYAT PERBAIKAN (READ-ONLY UNTUK STATUS SELESAI)    -->
 <!-- ===================================================================== -->
-<div id="modalDetailRiwayat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl w-full max-w-lg overflow-hidden">
-        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<div id="modalDetailRiwayat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) tutupModalDetail()">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl w-full max-w-lg max-h-[90dvh] overflow-y-auto">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0 z-10">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-emerald-100 text-[#1B6B50] flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -469,16 +474,16 @@
             <button type="button" onclick="tutupModalDetail()" class="w-8 h-8 rounded-xl bg-slate-200/70 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
         </div>
 
-        <div class="p-6 space-y-4 text-xs sm:text-sm">
-            <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+        <div class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
                 <span class="font-bold text-[#1B6B50]">Status Penanganan Tiket</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#1B6B50] border border-emerald-200 text-xs font-extrabold">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#1B6B50] border border-emerald-200 text-xs font-extrabold shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#1B6B50]"></span>
                     Selesai Diperbaiki
                 </span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
                 <div>
                     <span class="text-slate-400 block">Tanggal Laporan</span>
                     <span id="detTanggal" class="font-bold text-slate-800">-</span>
@@ -495,7 +500,7 @@
                     <span class="text-slate-400 block">Lokasi Ruangan</span>
                     <span id="detRuangan" class="font-bold text-[#15578a]">-</span>
                 </div>
-                <div class="col-span-2 pt-2 border-t border-slate-200 flex items-center justify-between">
+                <div class="sm:col-span-2 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span class="text-slate-400 block">Perangkat IT</span>
                         <span id="detAset" class="font-extrabold text-slate-800">-</span>
