@@ -47,7 +47,7 @@
     ];
 
     $roleLabel = $roleLabels[$role] ?? ucfirst(str_replace('_', ' ', $role));
-    $initial   = strtoupper(mb_substr($user->name ?? 'U', 0, 1));
+    $initial   = strtoupper(mb_substr($roleLabel ?: 'U', 0, 1));
 
     $navBase     = 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all';
     $navActive   = 'bg-gradient-to-r from-[#15578a] to-[#1e6fa8] text-white font-bold shadow-sm';
@@ -64,24 +64,35 @@
     <aside id="appSidebar"
            class="fixed inset-y-0 left-0 z-40 w-64 h-dvh max-h-dvh bg-[#092944] text-white flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
 
-        <!-- HEADER LOGO INSTANSI (TETAP DI ATAS) -->
-        <div class="px-5 py-4 border-b border-white/10 flex items-center gap-3 shrink-0">
-            <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
-                <svg class="w-7 h-7" viewBox="0 0 200 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M74 18C56 20 35 48 30 92C27 114 31 128 36 131C43 134 62 121 77 115C86 111 90 96 90 72C90 42 84 17 74 18Z" fill="#8BC53F"/>
-                    <path d="M126 16C144 18 165 47 170 92C173 114 169 129 164 132C157 135 138 122 123 115C114 111 110 96 110 72C110 41 116 15 126 16Z" fill="#8BC53F"/>
-                    <path d="M30 141H170C163 165 135 176 100 176C65 176 37 165 30 141Z" fill="#8BC53F"/>
-                    <path d="M67 142C75 140 87 139 93 135C95 131 95 123 94 117C86 111 75 103 63 94C55 93 49 92 46 90C51 89 56 90 61 91C53 84 45 78 41 73C45 73 51 78 58 83C54 75 50 67 48 61C52 63 56 71 62 80C63 70 62 59 62 52C65 55 66 64 66 74C69 68 71 61 73 56C75 60 72 69 69 78C72 83 75 88 78 92C78 78 77 62 78 48C81 52 82 65 82 77C84 71 86 64 88 60C89 65 86 74 83 82C83 90 83 96 83 101C89 106 95 110 100 113C105 110 111 105 116 100C115 91 114 78 113 66C116 69 118 77 119 85C121 71 122 55 123 42C126 46 126 57 126 67C129 60 132 52 135 47C136 53 132 63 128 72C127 79 126 86 125 92C131 84 138 73 144 65C146 69 141 78 136 86C142 83 148 80 153 79C151 83 144 87 136 91C144 90 152 90 158 91C154 94 146 95 137 95C142 98 148 100 152 102C146 103 139 101 132 98C123 105 114 112 106 117C105 123 105 131 107 135C113 139 125 140 133 142C121 143 110 143 100 143C90 143 79 143 67 142Z" fill="#1B6B50"/>
-                    <path d="M12 137C27 166 53 181 81 186V194C49 189 23 171 12 137Z" fill="#E32629"/>
-                    <path d="M188 137C173 166 147 181 119 186V194C151 189 177 171 188 137Z" fill="#E32629"/>
-                    <rect x="95" y="178" width="10" height="28" rx="4.5" fill="#E32629"/>
-                    <rect x="86" y="187" width="28" height="10" rx="4.5" fill="#E32629"/>
+        <!-- HEADER LOGO INSTANSI + TOMBOL TUTUP MOBILE -->
+        <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-7 h-7" viewBox="0 0 200 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M74 18C56 20 35 48 30 92C27 114 31 128 36 131C43 134 62 121 77 115C86 111 90 96 90 72C90 42 84 17 74 18Z" fill="#8BC53F"/>
+                        <path d="M126 16C144 18 165 47 170 92C173 114 169 129 164 132C157 135 138 122 123 115C114 111 110 96 110 72C110 41 116 15 126 16Z" fill="#8BC53F"/>
+                        <path d="M30 141H170C163 165 135 176 100 176C65 176 37 165 30 141Z" fill="#8BC53F"/>
+                        <path d="M67 142C75 140 87 139 93 135C95 131 95 123 94 117C86 111 75 103 63 94C55 93 49 92 46 90C51 89 56 90 61 91C53 84 45 78 41 73C45 73 51 78 58 83C54 75 50 67 48 61C52 63 56 71 62 80C63 70 62 59 62 52C65 55 66 64 66 74C69 68 71 61 73 56C75 60 72 69 69 78C72 83 75 88 78 92C78 78 77 62 78 48C81 52 82 65 82 77C84 71 86 64 88 60C89 65 86 74 83 82C83 90 83 96 83 101C89 106 95 110 100 113C105 110 111 105 116 100C115 91 114 78 113 66C116 69 118 77 119 85C121 71 122 55 123 42C126 46 126 57 126 67C129 60 132 52 135 47C136 53 132 63 128 72C127 79 126 86 125 92C131 84 138 73 144 65C146 69 141 78 136 86C142 83 148 80 153 79C151 83 144 87 136 91C144 90 152 90 158 91C154 94 146 95 137 95C142 98 148 100 152 102C146 103 139 101 132 98C123 105 114 112 106 117C105 123 105 131 107 135C113 139 125 140 133 142C121 143 110 143 100 143C90 143 79 143 67 142Z" fill="#1B6B50"/>
+                        <path d="M12 137C27 166 53 181 81 186V194C49 189 23 171 12 137Z" fill="#E32629"/>
+                        <path d="M188 137C173 166 147 181 119 186V194C151 189 177 171 188 137Z" fill="#E32629"/>
+                        <rect x="95" y="178" width="10" height="28" rx="4.5" fill="#E32629"/>
+                        <rect x="86" y="187" width="28" height="10" rx="4.5" fill="#E32629"/>
+                    </svg>
+                </div>
+                <div class="leading-tight min-w-0">
+                    <div class="text-sm font-extrabold tracking-wide text-white truncate">SIM-ASET IT</div>
+                    <div class="text-[11px] text-sky-200/75 truncate">RS Daerah Sidawangi</div>
+                </div>
+            </div>
+
+            <!-- TOMBOL TUTUP SIDEBAR (KHUSUS HP) -->
+            <button type="button" onclick="toggleSidebar()"
+                    aria-label="Tutup Menu"
+                    class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-            </div>
-            <div class="leading-tight">
-                <div class="text-sm font-extrabold tracking-wide text-white">SIM-ASET IT</div>
-                <div class="text-[11px] text-sky-200/75">RS Daerah Sidawangi</div>
-            </div>
+            </button>
         </div>
 
         <!-- INDIKATOR HAK AKSES AKTIF (TETAP DI ATAS) -->
@@ -289,24 +300,23 @@
     <!-- KONTEN UTAMA KANAN (HANYA BAGIAN INI YANG SCROLL) -->
     <div id="mainScrollContainer" class="flex-1 flex flex-col min-w-0 h-dvh max-h-dvh overflow-y-auto">
 
-        <!-- TOP BAR -->
-        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 shrink-0">
-            <div class="flex items-center gap-3">
+        <!-- TOP BAR (HANYA MENAMPILKAN ROLE SAJA) -->
+        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-20 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
                 <button type="button" onclick="toggleSidebar()"
-                        class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
-                <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight">
+                <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight truncate">
                     @yield('title', 'Dashboard')
                 </h1>
             </div>
 
-            <div class="flex items-center gap-3">
-                <div class="text-right text-xs sm:text-[13px] text-slate-500">
-                    Halo, <strong class="font-bold text-slate-800">{{ $user->name ?? 'Pengguna' }}</strong>
-                    <span class="hidden sm:inline text-slate-400">({{ $roleLabel }})</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="text-right text-xs sm:text-[13px] font-bold text-slate-800">
+                    {{ $roleLabel }}
                 </div>
                 <div class="w-9 h-9 rounded-full bg-[#092944] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
                     {{ $initial }}
