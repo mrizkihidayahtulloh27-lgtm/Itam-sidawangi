@@ -13,7 +13,7 @@
 <div class="space-y-6">
 
     <!-- BANNER HEADER -->
-    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-6 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="bg-gradient-to-r from-[#092944] via-[#0f3d62] to-[#15578a] rounded-3xl p-5 sm:p-7 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5">
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
                 Inventaris Perangkat Keras IT (BMD KIB B)
@@ -23,7 +23,7 @@
             </p>
         </div>
 
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="{{ url('/admin/laporan') }}"
                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8BC53F] hover:bg-[#7ab332] text-[#092944] text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
                 <span>Laporan KIB B</span>
@@ -102,7 +102,7 @@
                 </div>
 
                 <!-- Kode Barang BMD & Nomor Register Otomatis -->
-                <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
                     <div>
                         <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#15578a] mb-1">
                             Kode Barang BMD
@@ -153,7 +153,7 @@
                 </div>
 
                 <!-- Tahun Perolehan & Asal-Usul -->
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-extrabold text-slate-700 mb-1.5">
                             Tahun Perolehan
@@ -177,7 +177,7 @@
                 </div>
 
                 <!-- Harga Perolehan (Format Currency Rupiah) & Kondisi -->
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-extrabold text-slate-700 mb-1.5">
                             Harga Perolehan (Rp)
@@ -243,35 +243,40 @@
                 </div>
 
                 <!-- FILTER KONDISI & CARI -->
-                <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
                     <select id="filterKondisiAset" onchange="filterTabelAset()"
-                            class="px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
+                            class="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-[#15578a]">
                         <option value="">Semua Kondisi</option>
                         <option value="B">Baik (B)</option>
                         <option value="KB">Kurang Baik (KB)</option>
                         <option value="RB">Rusak Berat (RB)</option>
                     </select>
 
-                    <div class="relative">
+                    <div class="relative w-full sm:w-auto">
                         <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
                         </svg>
                         <input type="text" id="searchInputAset" onkeyup="filterTabelAset()"
                                placeholder="Cari kode, nama, merk, ruangan..."
-                               class="pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
+                               class="w-full sm:w-56 pl-8 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-700 focus:bg-white focus:outline-none focus:border-[#15578a]">
                     </div>
                 </div>
             </div>
 
+            <!-- PETUNJUK GESER KHUSUS MOBILE -->
+            <div class="px-5 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 sm:hidden">
+                ← Geser tabel ke samping untuk melihat detail lengkap →
+            </div>
+
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
+                <table class="w-full min-w-[700px] text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                            <th class="px-5 py-3.5 w-36">KODE & REGISTER</th>
-                            <th class="px-4 py-3.5">PERANGKAT, MERK & KATEGORI</th>
-                            <th class="px-4 py-3.5">LOKASI RUANGAN</th>
-                            <th class="px-4 py-3.5 text-center w-32">KONDISI</th>
-                            <th class="px-5 py-3.5 text-center w-24">AKSI</th>
+                            <th class="px-5 py-3.5 whitespace-nowrap">KODE & REGISTER</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">PERANGKAT, MERK & KATEGORI</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">LOKASI RUANGAN</th>
+                            <th class="px-4 py-3.5 text-center whitespace-nowrap">KONDISI</th>
+                            <th class="px-5 py-3.5 text-center whitespace-nowrap">AKSI</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -315,7 +320,7 @@
                             <tr class="aset-row hover:bg-slate-50/70 transition-colors"
                                 data-kondisi="{{ $kodeKondisi }}"
                                 data-search="{{ $searchBlob }}">
-                                <td class="px-5 py-4 align-top">
+                                <td class="px-5 py-4 align-top whitespace-nowrap">
                                     <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-[#15578a] font-extrabold text-xs font-mono">
                                         {{ $kodeBarang }}
                                     </span>
@@ -342,19 +347,19 @@
                                         {{ $namaKat }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-4 align-top text-slate-700 font-medium">
+                                <td class="px-4 py-4 align-top text-slate-700 font-medium whitespace-nowrap">
                                     <span class="inline-flex items-center gap-1.5">
                                         <span class="w-2 h-2 rounded-full bg-[#15578a]"></span>
                                         {{ $kodeRuang ? ($kodeRuang . ' • ' . $namaRuang) : $namaRuang }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-4 align-top text-center">
+                                <td class="px-4 py-4 align-top text-center whitespace-nowrap">
                                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-extrabold whitespace-nowrap {{ $badgeClass }}">
                                         <span class="w-1.5 h-1.5 rounded-full {{ $dotClass }}"></span>
                                         {{ $labelKondisi }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-4 align-top text-center">
+                                <td class="px-5 py-4 align-top text-center whitespace-nowrap">
                                     <form action="{{ route('admin.aset.destroy', $aset->id) }}" method="POST"
                                           onsubmit="return confirm('Hapus data aset &quot;{{ addslashes($namaAset) }}&quot; ({{ $kodeBarang }} / Reg. {{ $noReg }})? Gunakan hanya jika data salah input.')">
                                         @csrf
