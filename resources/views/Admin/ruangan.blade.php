@@ -64,7 +64,7 @@
 <div class="space-y-6">
 
     <!-- BANNER HEADER HALAMAN -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c3557] via-[#124b78] to-[#15578a] p-6 sm:p-7 text-white shadow-md border-b-4 border-[#8BC53F]">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c3557] via-[#124b78] to-[#15578a] p-5 sm:p-7 text-white shadow-md border-b-4 border-[#8BC53F]">
         <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/5"></div>
         <div class="pointer-events-none absolute right-24 -bottom-16 h-40 w-40 rounded-full bg-[#8BC53F]/10"></div>
 
@@ -140,7 +140,7 @@
 
         <!-- KOLOM KIRI (4 KOLOM): FORM TAMBAH RUANGAN BARU -->
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center gap-3">
+            <div class="px-5 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-[#1B6B50]/10 text-[#1B6B50] flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -152,7 +152,7 @@
                 </div>
             </div>
 
-            <form action="{{ $formAction }}" method="POST" class="p-6 space-y-4">
+            <form action="{{ $formAction }}" method="POST" class="p-5 sm:p-6 space-y-4">
                 @csrf
 
                 <!-- Kode Ruang -->
@@ -165,7 +165,7 @@
                            class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#15578a] focus:border-[#15578a] transition">
                 </div>
 
-                <!-- Nama Ruangan (name="nama_ruang" sesuai kolom database) -->
+                <!-- Nama Ruangan -->
                 <div>
                     <label for="nama_ruang" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                         Nama Ruangan <span class="text-[#E32629]">*</span>
@@ -205,7 +205,7 @@
 
         <!-- KOLOM KANAN (8 KOLOM): DAFTAR RUANGAN TERDAFTAR -->
         <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#15578a]/10 text-[#15578a] flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -234,16 +234,21 @@
                 </div>
             </div>
 
+            <!-- PETUNJUK GESER KHUSUS MOBILE -->
+            <div class="px-5 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 sm:hidden">
+                ← Geser tabel ke samping untuk melihat detail lengkap →
+            </div>
+
             <!-- Tabel Ruangan -->
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse" id="tabelRuangan">
+                <table class="w-full min-w-[680px] text-left border-collapse" id="tabelRuangan">
                     <thead>
                         <tr class="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-5">Kode</th>
-                            <th class="py-3.5 px-4">Nama Ruangan</th>
-                            <th class="py-3.5 px-4">Gedung</th>
-                            <th class="py-3.5 px-4 text-center">Perangkat</th>
-                            <th class="py-3.5 px-5 text-right">Aksi</th>
+                            <th class="py-3.5 px-5 whitespace-nowrap">Kode</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Nama Ruangan</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Gedung</th>
+                            <th class="py-3.5 px-4 text-center whitespace-nowrap">Perangkat</th>
+                            <th class="py-3.5 px-5 text-right whitespace-nowrap">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-sm">
@@ -283,7 +288,7 @@
                                 </td>
 
                                 <!-- Nama Ruangan -->
-                                <td class="py-3.5 px-4 font-semibold text-slate-800">
+                                <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">
                                     <div class="flex items-center gap-2">
                                         <span class="w-2 h-2 rounded-full bg-[#8BC53F] shrink-0"></span>
                                         <span>{{ $nama }}</span>
@@ -380,7 +385,7 @@
 
 <!-- MODAL EDIT RUANGAN -->
 <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target === this) closeEditModal()">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 animate-fadeIn">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto border border-slate-200 animate-fadeIn">
         <!-- Header Modal -->
         <div class="bg-[#0f3d62] px-6 py-4 border-b-4 border-[#8BC53F] flex items-center justify-between text-white">
             <div class="flex items-center gap-2.5">
@@ -446,7 +451,7 @@
 
 <!-- MODAL KONFIRMASI HAPUS / PERINGATAN SAFE DELETE -->
 <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target === this) closeDeleteModal()">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto border border-slate-200">
         <div class="p-6 text-center space-y-4">
             <!-- Ikon Status -->
             <div id="deleteIconWrapper" class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#E32629]/10 text-[#E32629]">
